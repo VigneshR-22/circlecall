@@ -200,7 +200,7 @@ export default function Home() {
                 About CircleCall
               </span>
               <h2 className="mt-2 text-lg font-semibold text-white">
-                Built by Vignesh R
+                Built by Vignesh Ramesh
               </h2>
               <p className="mt-2 text-sm leading-6 text-gray-400">
                 CircleCall is a lightweight, privacy-first video calling app for
