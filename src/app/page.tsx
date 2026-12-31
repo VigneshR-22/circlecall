@@ -232,7 +232,7 @@ export default function Home() {
 
         {/* Footer */}
         <footer className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-gray-500 sm:flex-row">
-          <span>© 2026 CircleCall · Built by Vignesh R</span>
+          <span>© 2026 CircleCall · Built by Vignesh Ramesh</span>
           <span>Made for the people who matter.</span>
         </footer>
       </div>
