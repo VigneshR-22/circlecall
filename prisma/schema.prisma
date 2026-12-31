@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Room {
+  id                    String        @id
+  hostSecretHash        String
+  invitationNonce       String
+  maxParticipants       Int           @default(4)
+  status                String        @default("ACTIVE")
+  isLocked              Boolean       @default(false)
+  createdAt             DateTime      @default(now())
+  expiresAt             DateTime
+  closedAt              DateTime?
+  lastHostHeartbeatAt   DateTime?
+  cleanupLeaseUntil     DateTime?
+  participants          Participant[]
+
+  @@index([status, expiresAt])
+  @@index([status, lastHostHeartbeatAt])
+}
+
+model Participant {
+  id                    String    @id
+  roomId                String
+  displayName           String
+  participantSecretHash String
+  status                String    @default("WAITING")
+  createdAt             DateTime  @default(now())
+  approvedAt            DateTime?
+  rejectedAt             DateTime?
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, status, createdAt])
+}
