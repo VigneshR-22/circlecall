@@ -15,6 +15,7 @@
     "@livekit/components-react": "^2.9.26",
     "@livekit/components-styles": "^1.2.0",
     "@prisma/client": "^6.19.3",
+    "@vercel/analytics": "^2.0.1",
     "livekit-client": "^2.26.3",
     "livekit-server-sdk": "^2.20.2",
     "next": "16.5.1",
