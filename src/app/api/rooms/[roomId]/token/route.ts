@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { AccessToken, TrackSource } from "livekit-server-sdk";
 import { prisma } from "@/lib/prisma";
 import { verifyHostSession, getGuestSession } from "@/lib/room-auth";
+import { getLiveKitConfig, getLiveKitRoomName } from "@/lib/livekit-service";
 
 type RouteContext = {
   params: Promise<{ roomId: string }>;
@@ -66,17 +67,8 @@ export async function POST(request: NextRequest, context: RouteContext) {
       role = "GUEST";
     }
 
-    const serverUrl = process.env.LIVEKIT_URL;
-    const apiKey = process.env.LIVEKIT_API_KEY;
-    const apiSecret = process.env.LIVEKIT_API_SECRET;
-
-    if (!serverUrl || !apiKey || !apiSecret) {
-      throw new Error("LiveKit server configuration is incomplete.");
-    }
-
-    if (!/^wss?:\/\//.test(serverUrl)) {
-      throw new Error("LIVEKIT_URL must use ws:// or wss://.");
-    }
+    const { serverUrl, apiKey, apiSecret } = getLiveKitConfig();
+    const roomName = getLiveKitRoomName(room.id);
 
     const remainingSeconds = Math.floor(
       (room.expiresAt.getTime() - Date.now()) / 1000,
@@ -101,7 +93,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
 
     accessToken.addGrant({
       roomJoin: true,
-      room: `circlecall-${room.id}`,
+      room: roomName,
       canPublish: true,
       canPublishSources: [TrackSource.CAMERA, TrackSource.MICROPHONE],
       canSubscribe: true,
@@ -114,7 +106,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       {
         token,
         serverUrl,
-        roomName: `circlecall-${room.id}`,
+        roomName,
         displayName,
         role,
       },

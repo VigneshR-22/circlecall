@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { RoomServiceClient } from "livekit-server-sdk";
 import { prisma } from "@/lib/prisma";
 import { verifyHostSession } from "@/lib/room-auth";
+import {
+  getLiveKitRoomName,
+  getLiveKitRoomService,
+} from "@/lib/livekit-service";
 
 type RouteContext = {
   params: Promise<{ roomId: string }>;
@@ -48,26 +51,10 @@ export async function GET(request: NextRequest, context: RouteContext) {
       orderBy: { createdAt: "asc" },
     });
 
-    const serverUrl = process.env.LIVEKIT_URL;
-    const apiKey = process.env.LIVEKIT_API_KEY;
-    const apiSecret = process.env.LIVEKIT_API_SECRET;
-
-    if (!serverUrl || !apiKey || !apiSecret) {
-      throw new Error("LiveKit server configuration is incomplete.");
-    }
-
-    if (!/^wss?:\/\//.test(serverUrl)) {
-      throw new Error("Invalid LiveKit server URL.");
-    }
-
-    const roomService = new RoomServiceClient(
-      serverUrl.replace(/^ws/, "http"),
-      apiKey,
-      apiSecret,
-    );
+    const roomService = getLiveKitRoomService();
 
     const liveKitParticipants = await roomService.listParticipants(
-      `circlecall-${roomId}`,
+      getLiveKitRoomName(roomId),
     );
 
     const connectedIdentities = new Set(

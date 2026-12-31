@@ -6,7 +6,7 @@ export function getLiveKitRoomName(roomId: string) {
   return `circlecall-${roomId}`;
 }
 
-export function getLiveKitRoomService() {
+export function getLiveKitConfig() {
   const serverUrl = process.env.LIVEKIT_URL;
   const apiKey = process.env.LIVEKIT_API_KEY;
   const apiSecret = process.env.LIVEKIT_API_SECRET;
@@ -18,6 +18,12 @@ export function getLiveKitRoomService() {
   if (!/^wss?:\/\//.test(serverUrl)) {
     throw new Error("LIVEKIT_URL must use ws:// or wss://.");
   }
+
+  return { serverUrl, apiKey, apiSecret };
+}
+
+export function getLiveKitRoomService() {
+  const { serverUrl, apiKey, apiSecret } = getLiveKitConfig();
 
   return new RoomServiceClient(
     serverUrl.replace(/^ws/, "http"),

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ControlBar,
   GridLayout,
@@ -55,6 +56,7 @@ function BasicCallInterface({ role }: { role: "HOST" | "GUEST" }) {
 }
 
 export default function VideoRoom({ roomId }: VideoRoomProps) {
+  const router = useRouter();
   const [connection, setConnection] = useState<ConnectionDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -250,7 +252,7 @@ export default function VideoRoom({ roomId }: VideoRoomProps) {
     try {
       await endRoomOnServer();
       window.localStorage.removeItem("cc_active_room_id");
-      window.location.href = "/";
+      router.push("/");
     } catch (err) {
       setEndingCall(false);
       setEndError(

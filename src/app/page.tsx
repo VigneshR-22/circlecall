@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const features = [
@@ -24,6 +25,7 @@ const features = [
 ];
 
 export default function Home() {
+  const router = useRouter();
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
 
@@ -47,7 +49,7 @@ export default function Home() {
       }
 
       window.localStorage.setItem("cc_active_room_id", result.roomId);
-      window.location.assign(`/room/${result.roomId}`);
+      router.push(`/room/${result.roomId}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to create room.");
       setCreating(false);
