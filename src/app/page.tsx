@@ -189,9 +189,50 @@ export default function Home() {
           ))}
         </section>
 
+        {/* About & Developer */}
+        <section
+          id="about"
+          className="border-t border-white/10 py-10"
+        >
+          <div className="cc-card flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
+            <div className="max-w-xl">
+              <span className="text-xs font-semibold uppercase tracking-widest text-violet-400">
+                About CircleCall
+              </span>
+              <h2 className="mt-2 text-lg font-semibold text-white">
+                Built by Vignesh R
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-gray-400">
+                CircleCall is a lightweight, privacy-first video calling app for
+                small groups of up to four people—built with Next.js, Prisma,
+                and LiveKit with host-approved entry and no accounts required.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://github.com/VigneshR-22"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cc-button cc-button-secondary text-sm"
+              >
+                GitHub Profile
+              </a>
+              <a
+                href="https://github.com/VigneshR-22/circlecall"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cc-button cc-button-secondary text-sm"
+              >
+                Source Code
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Footer */}
         <footer className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-gray-500 sm:flex-row">
-          <span>© 2026 CircleCall</span>
+          <span>© 2026 CircleCall · Built by Vignesh R</span>
           <span>Made for the people who matter.</span>
         </footer>
       </div>
