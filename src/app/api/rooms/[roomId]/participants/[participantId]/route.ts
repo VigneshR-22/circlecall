@@ -116,7 +116,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     // A single conditional SQL update makes the capacity check and
     // approval one atomic database operation.
-    const now = Date.now();
+    const now = new Date();
 
     const updated = await prisma.$executeRaw`
   UPDATE "Participant"
@@ -130,7 +130,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       FROM "Room" AS r
       WHERE r."id" = ${roomId}
         AND r."status" = 'ACTIVE'
-        AND r."isLocked" = 0
+        AND r."isLocked" = false
         AND r."expiresAt" > ${now}
         AND (
           SELECT COUNT(*)
